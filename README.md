@@ -9,6 +9,7 @@ FE (fetch) → REST API → Flask Controller → Model → MySQL → JSON → FE
 ## Chạy nhanh (member mới) — 1 lệnh
 
 ```bash
+cd ~/web
 bash setup.sh
 ```
 
