@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}So sánh laptop — LaptopExpert{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1>So sánh laptop</h1>
+      <p>Chọn hai máy trong danh mục. Dấu ✔ đánh dấu bên có lợi thế hơn.</p>
+    </div>
+
+    <form class="compare-form" id="compare-form" novalidate>
+      <div class="field-grid">
+        <div class="field">
+          <label for="laptop_a">Laptop A</label>
+          <select class="select" name="laptop_a" id="laptop_a" required>
+            <option value="">— Chọn laptop —</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="laptop_b">Laptop B</label>
+          <select class="select" name="laptop_b" id="laptop_b" required>
+            <option value="">— Chọn laptop —</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">So sánh</button>
+    </form>
+
+    <div id="compare-error" class="flash flash-error" hidden></div>
+
+    <div class="compare-table-wrap" id="compare-table-wrap" hidden>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Thuộc tính</th>
+            <th id="compare-name-a"></th>
+            <th id="compare-name-b"></th>
+          </tr>
+        </thead>
+        <tbody id="compare-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}LaptopExpert{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('recommendation.index') }}">
+        <span class="brand-mark">LE</span>
+        <span class="brand-name">LaptopExpert</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="{{ url_for('recommendation.index') }}" class="{% if request.endpoint == 'recommendation.index' %}active{% endif %}">Tư vấn</a>
+        <a href="{{ url_for('recommendation.index') }}#categories">Danh mục</a>
+        <a href="{{ url_for('comparison.compare') }}" class="{% if request.endpoint == 'comparison.compare' %}active{% endif %}">So sánh</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('recommendation.index') }}#advise">Bắt đầu</a>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 LaptopExpert · Forward Chaining Expert System</p>
+      <p>Rule Base · Working Memory · Explanation Facility</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>lucide.createIcons();</script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

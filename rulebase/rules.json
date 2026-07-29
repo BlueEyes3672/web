@@ -1,0 +1,93 @@
+[
+  {
+    "id": "R1",
+    "if": { "purpose": "Gaming" },
+    "then": { "category": "Gaming" },
+    "cf": 0.9,
+    "explain": "Nhu cầu Gaming → nhóm laptop Gaming"
+  },
+  {
+    "id": "R2",
+    "if": { "purpose": "Văn phòng" },
+    "then": { "category": "Office" },
+    "cf": 0.88,
+    "explain": "Nhu cầu văn phòng → nhóm Office nhẹ và pin lâu"
+  },
+  {
+    "id": "R3",
+    "if": { "purpose": "Lập trình" },
+    "then": { "category": "Programming" },
+    "cf": 0.87,
+    "explain": "Nhu cầu lập trình → ưu tiên CPU/RAM ổn định"
+  },
+  {
+    "id": "R4",
+    "if": { "purpose": "Đồ họa/Thiết kế" },
+    "then": { "category": "Design" },
+    "cf": 0.9,
+    "explain": "Thiết kế đồ họa → cần GPU và màn hình tốt"
+  },
+  {
+    "id": "R5",
+    "if": { "purpose": "Học tập" },
+    "then": { "category": "Student" },
+    "cf": 0.86,
+    "explain": "Học tập → nhóm giá tốt, đa năng"
+  },
+  {
+    "id": "R6",
+    "if": { "purpose": "Gaming", "gpu": "Rời" },
+    "then": { "category": "Gaming", "need_gpu": "high" },
+    "cf": 0.95,
+    "explain": "Gaming + GPU rời → ưu tiên RTX dòng 40"
+  },
+  {
+    "id": "R7",
+    "if": { "purpose": "Gaming", "budget": "30" },
+    "then": { "category": "Gaming", "budget_band": "mid" },
+    "cf": 0.92,
+    "explain": "Gaming với ngân sách ~25–30 triệu → mid-range gaming"
+  },
+  {
+    "id": "R8",
+    "if": { "purpose": "Văn phòng", "battery": "Cần lâu" },
+    "then": { "category": "Office", "prefer_battery": "high" },
+    "cf": 0.91,
+    "explain": "Văn phòng cần pin lâu → ưu tiên máy mỏng nhẹ"
+  },
+  {
+    "id": "R9",
+    "if": { "purpose": "Lập trình", "ram": "16GB" },
+    "then": { "category": "Programming", "prefer_ram": "16GB" },
+    "cf": 0.9,
+    "explain": "Lập trình với 16GB RAM → đủ cho IDE và container"
+  },
+  {
+    "id": "R10",
+    "if": { "purpose": "Đồ họa/Thiết kế", "gpu": "Rời" },
+    "then": { "category": "Design", "need_gpu": "high" },
+    "cf": 0.94,
+    "explain": "Thiết kế + GPU rời → máy có card rời mạnh"
+  },
+  {
+    "id": "R11",
+    "if": { "purpose": "Học tập", "budget": "15" },
+    "then": { "category": "Student", "budget_band": "entry" },
+    "cf": 0.89,
+    "explain": "Học tập ngân sách thấp → laptop sinh viên giá tốt"
+  },
+  {
+    "id": "R12",
+    "if": { "brand": "ASUS", "purpose": "Gaming" },
+    "then": { "category": "Gaming", "prefer_brand": "ASUS" },
+    "cf": 0.93,
+    "explain": "Ưu tiên thương hiệu ASUS trong nhóm Gaming"
+  },
+  {
+    "id": "R13",
+    "if": { "purpose": "Gaming", "budget": "25" },
+    "then": { "category": "Gaming", "budget_band": "value" },
+    "cf": 0.88,
+    "explain": "Gaming ngân sách ~20–25 triệu → máy gaming giá tốt"
+  }
+]

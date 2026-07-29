@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Tư vấn laptop — LaptopExpert{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow">Hệ chuyên gia tư vấn laptop</p>
+    <h1>Tìm laptop phù hợp<br>chỉ trong vài phút</h1>
+    <p class="hero-sub">
+      Trả lời vài câu hỏi — hệ thống suy diễn Forward Chaining và giải thích rõ vì sao bạn nên chọn máy đó.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#form">Bắt đầu tư vấn</a>
+      <a class="btn btn-secondary" href="{{ url_for('comparison.compare') }}">Xem so sánh</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="form">
+  <div class="container">
+    <form class="form-card" id="recommend-form" novalidate>
+      <div class="form-card-head">
+        <h2>Nói cho chúng tôi bạn cần gì</h2>
+        <p>Mỗi lựa chọn được ghi vào Working Memory để suy diễn.</p>
+      </div>
+
+      <div id="form-error" class="flash flash-error" hidden></div>
+
+      <div class="field">
+        <label>Nhu cầu sử dụng</label>
+        <div class="chip-row" data-group="purpose">
+          <button type="button" class="chip" data-value="Gaming">Gaming</button>
+          <button type="button" class="chip" data-value="Văn phòng">Văn phòng</button>
+          <button type="button" class="chip" data-value="Lập trình">Lập trình</button>
+          <button type="button" class="chip" data-value="Đồ họa/Thiết kế">Thiết kế</button>
+          <button type="button" class="chip" data-value="Học tập">Sinh viên</button>
+        </div>
+        <input type="hidden" name="purpose" id="purpose" value="">
+      </div>
+
+      <div class="field">
+        <label for="budget">Ngân sách tối đa</label>
+        <select class="select" name="budget" id="budget" required>
+          <option value="">— Chọn mức ngân sách —</option>
+          <option value="15">Dưới 15 triệu</option>
+          <option value="20">15 – 20 triệu</option>
+          <option value="25">20 – 25 triệu</option>
+          <option value="30">25 – 30 triệu</option>
+          <option value="40">30 – 40 triệu</option>
+          <option value="99">Trên 40 triệu</option>
+        </select>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label>RAM mong muốn</label>
+          <div class="chip-row" data-group="ram">
+            <button type="button" class="chip" data-value="8GB">8GB</button>
+            <button type="button" class="chip" data-value="16GB">16GB</button>
+            <button type="button" class="chip" data-value="32GB">32GB+</button>
+          </div>
+          <input type="hidden" name="ram" id="ram" value="">
+        </div>
+        <div class="field">
+          <label>GPU</label>
+          <div class="chip-row" data-group="gpu">
+            <button type="button" class="chip" data-value="Rời">GPU rời</button>
+            <button type="button" class="chip" data-value="Không">Không cần</button>
+          </div>
+          <input type="hidden" name="gpu" id="gpu" value="">
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="screen">Màn hình</label>
+          <select class="select" name="screen" id="screen">
+            <option value="13">13 – 14 inch</option>
+            <option value="14">14 – 15 inch</option>
+            <option value="15.6" selected>15.6 inch</option>
+            <option value="17">16 inch trở lên</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="brand">Thương hiệu</label>
+          <select class="select" name="brand" id="brand">
+            <option value="Không quan trọng">Không quan trọng</option>
+            <option value="ASUS">ASUS</option>
+            <option value="MSI">MSI</option>
+            <option value="Dell">Dell</option>
+            <option value="Lenovo">Lenovo</option>
+            <option value="Acer">Acer</option>
+            <option value="Apple">Apple</option>
+            <option value="HP">HP</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Pin</label>
+        <div class="chip-row" data-group="battery">
+          <button type="button" class="chip" data-value="Cần lâu">Cần pin trên 8 tiếng</button>
+          <button type="button" class="chip" data-value="Không quan trọng">Không quan trọng</button>
+        </div>
+        <input type="hidden" name="battery" id="battery" value="Không quan trọng">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submit-btn">Tư vấn laptop →</button>
+        <span class="hint">Miễn phí · Có giải thích luật suy diễn</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <h2>Chọn theo nhu cầu</h2>
+      <p>Danh mục phổ biến giúp bạn bắt đầu nhanh hơn.</p>
+    </div>
+    <div class="category-grid">
+      <article class="category-card">
+        <div class="icon-box"><i data-lucide="gamepad-2"></i></div>
+        <h3>Gaming</h3>
+        <p>RTX · High refresh</p>
+      </article>
+      <article class="category-card">
+        <div class="icon-box"><i data-lucide="code-2"></i></div>
+        <h3>Lập trình</h3>
+        <p>CPU mạnh · RAM cao</p>
+      </article>
+      <article class="category-card">
+        <div class="icon-box"><i data-lucide="briefcase"></i></div>
+        <h3>Văn phòng</h3>
+        <p>Nhẹ · Pin lâu</p>
+      </article>
+      <article class="category-card">
+        <div class="icon-box"><i data-lucide="palette"></i></div>
+        <h3>Thiết kế</h3>
+        <p>Màn đẹp · GPU tốt</p>
+      </article>
+      <article class="category-card">
+        <div class="icon-box"><i data-lucide="graduation-cap"></i></div>
+        <h3>Sinh viên</h3>
+        <p>Giá tốt · Đa năng</p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

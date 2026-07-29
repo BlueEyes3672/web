@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Gợi ý laptop — LaptopExpert{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div id="result-empty" class="empty-state" hidden>
+      <h2>Chưa có kết quả tư vấn</h2>
+      <p>Hãy điền form tư vấn trước. Nếu bạn vừa refresh trang, dữ liệu session có thể đã mất.</p>
+      <a class="btn btn-primary" href="{{ url_for('recommendation.index') }}">Nhập nhu cầu</a>
+    </div>
+
+    <div id="result-content" hidden>
+      <div class="section-head">
+        <h1>Gợi ý dành cho bạn</h1>
+        <p id="result-facts"></p>
+      </div>
+
+      <div id="result-none" class="empty-state" hidden>
+        <h2>Không tìm thấy laptop phù hợp</h2>
+        <p>Thử nới ngân sách hoặc bỏ ưu tiên thương hiệu.</p>
+        <a class="btn btn-primary" href="{{ url_for('recommendation.index') }}">Nhập lại nhu cầu</a>
+      </div>
+
+      <div id="result-found" hidden>
+        <div class="result-grid">
+          <article class="product-card featured">
+            <div class="product-image">
+              <i data-lucide="laptop"></i>
+            </div>
+            <div class="product-body">
+              <span class="badge">Phù hợp nhất</span>
+              <h2 id="rec-name"></h2>
+              <p class="specs" id="rec-specs"></p>
+              <div class="price-row">
+                <strong id="rec-price"></strong>
+                <span class="score" id="rec-cf"></span>
+              </div>
+              <a class="text-link" id="rec-link" href="#" target="_blank" rel="noopener" hidden>Xem tham khảo ↗</a>
+            </div>
+          </article>
+
+          <aside class="explain-card">
+            <h2>Vì sao máy này phù hợp?</h2>
+            <ul class="reason-list" id="reason-list"></ul>
+
+            <div class="cf-block">
+              <div class="cf-label">
+                <span>Độ tin cậy (CF)</span>
+                <span id="cf-percent-label"></span>
+              </div>
+              <div class="cf-track">
+                <div class="cf-fill" id="cf-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="rules-block">
+              <h3>Luật đã kích hoạt</h3>
+              <div id="rules-list"></div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="{{ url_for('comparison.compare') }}">So sánh thêm</a>
+              <a class="btn btn-secondary" href="{{ url_for('recommendation.index') }}">Nhập lại</a>
+            </div>
+          </aside>
+        </div>
+
+        <div id="runners-wrap" hidden>
+          <h2 class="subheading">Các lựa chọn khác</h2>
+          <div class="product-grid" id="runners-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

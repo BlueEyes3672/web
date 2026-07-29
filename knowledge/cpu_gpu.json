@@ -1,0 +1,19 @@
+{
+  "cpu_tiers": {
+    "high": ["Ryzen 7", "i7", "Ultra 7", "Apple M2"],
+    "mid": ["Ryzen 5", "i5"],
+    "entry": ["i3", "Ryzen 3"]
+  },
+  "gpu_tiers": {
+    "high": ["RTX 4060", "RTX 4070"],
+    "mid": ["RTX 4050"],
+    "integrated": ["Intel Iris", "Radeon Graphics", "M2 GPU", "Intel Arc"]
+  },
+  "categories": [
+    "Gaming",
+    "Office",
+    "Programming",
+    "Design",
+    "Student"
+  ]
+}
