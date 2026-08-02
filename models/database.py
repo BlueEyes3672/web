@@ -118,15 +118,21 @@ class Database:
 
     def _connect(self) -> Connection:
         try:
-            return pymysql.connect(
-                host=config.MYSQL_HOST,
-                port=config.MYSQL_PORT,
-                user=config.MYSQL_USER,
-                password=config.MYSQL_PASSWORD,
-                database=config.MYSQL_DATABASE,
-                charset="utf8mb4",
-                cursorclass=pymysql.cursors.DictCursor,
-            )
+            connection_options = {
+                "host": config.MYSQL_HOST,
+                "port": config.MYSQL_PORT,
+                "user": config.MYSQL_USER,
+                "password": config.MYSQL_PASSWORD,
+                "database": config.MYSQL_DATABASE,
+                "charset": "utf8mb4",
+                "cursorclass": pymysql.cursors.DictCursor,
+            }
+
+            if config.MYSQL_SSL_CA:
+                connection_options["ssl_ca"] = config.MYSQL_SSL_CA
+
+            return pymysql.connect(**connection_options)
+
         except pymysql.MySQLError:
             logger.exception("Cannot connect to MySQL")
             raise
