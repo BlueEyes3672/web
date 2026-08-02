@@ -119,6 +119,24 @@
       .replace(/"/g, "&quot;");
   }
 
+  function renderProductImage(laptop, small) {
+    var cls = small ? "product-image small" : "product-image";
+    var name = (laptop && laptop.name) || "Laptop";
+    var src = laptop && laptop.image ? String(laptop.image).trim() : "";
+    if (src) {
+      return (
+        '<div class="' +
+        cls +
+        '"><img src="' +
+        escapeHtml(src) +
+        '" alt="' +
+        escapeHtml(name) +
+        '" loading="lazy"></div>'
+      );
+    }
+    return '<div class="' + cls + '"><i data-lucide="laptop"></i></div>';
+  }
+
   function renderResultPage() {
     var content = document.getElementById("result-content");
     if (!content) {
@@ -183,6 +201,16 @@
     }
 
     var cf = data.confidence_percent || 0;
+    var recImage = document.getElementById("rec-image");
+    if (recImage) {
+      var tmp = document.createElement("div");
+      tmp.innerHTML = renderProductImage(recommended, false);
+      var next = tmp.firstChild;
+      if (next) {
+        recImage.replaceWith(next);
+        next.id = "rec-image";
+      }
+    }
     document.getElementById("rec-name").textContent = recommended.name;
     document.getElementById("rec-specs").textContent =
       recommended.cpu + " · " + recommended.gpu + " · " + recommended.ram + " · " + recommended.ssd;
@@ -236,8 +264,9 @@
       runnersGrid.innerHTML = runners
         .map(function (item) {
           return (
-            '<article class="product-card"><div class="product-image small">' +
-            '<i data-lucide="laptop"></i></div><div class="product-body">' +
+            '<article class="product-card">' +
+            renderProductImage(item, true) +
+            '<div class="product-body">' +
             '<span class="badge badge-muted">Đáng cân nhắc</span><h3>' +
             escapeHtml(item.name) +
             '</h3><p class="specs">' +

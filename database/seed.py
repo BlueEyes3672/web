@@ -14,18 +14,31 @@ sys.path.insert(0, str(ROOT))
 import config  # noqa: E402
 
 
-INSERT_SQL = """
+UPSERT_SQL = """
 INSERT INTO laptops (
   id, name, brand, cpu, gpu, ram, ssd, screen, battery, price, category, image, link
 ) VALUES (
   %(id)s, %(name)s, %(brand)s, %(cpu)s, %(gpu)s, %(ram)s, %(ssd)s,
   %(screen)s, %(battery)s, %(price)s, %(category)s, %(image)s, %(link)s
 )
+ON DUPLICATE KEY UPDATE
+  name = VALUES(name),
+  brand = VALUES(brand),
+  cpu = VALUES(cpu),
+  gpu = VALUES(gpu),
+  ram = VALUES(ram),
+  ssd = VALUES(ssd),
+  screen = VALUES(screen),
+  battery = VALUES(battery),
+  price = VALUES(price),
+  category = VALUES(category),
+  image = VALUES(image),
+  link = VALUES(link)
 """
 
 
 def main() -> None:
-    """Truncate and reload catalog from JSON seed file."""
+    """Merge catalog from JSON into MySQL (upsert; does not delete existing rows)."""
     with config.LAPTOPS_JSON.open(encoding="utf-8") as handle:
         rows = json.load(handle)
 
@@ -40,14 +53,13 @@ def main() -> None:
     )
     try:
         with connection.cursor() as cursor:
-            cursor.execute("DELETE FROM laptops")
             for row in rows:
-                cursor.execute(INSERT_SQL, row)
+                cursor.execute(UPSERT_SQL, row)
         connection.commit()
     finally:
         connection.close()
 
-    print(f"Seeded {len(rows)} laptops into {config.MYSQL_DATABASE}.laptops")
+    print(f"Merged {len(rows)} laptops into {config.MYSQL_DATABASE}.laptops")
 
 
 if __name__ == "__main__":
